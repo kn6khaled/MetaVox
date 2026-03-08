@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch - MetaVox</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="watch.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+</head>
+
+<body>
+<header>
+  <a href="index.html" class="logo">
+    <i class='bx bxs-movie bx-rotate-90 bx-flip-horizontal'></i> MetaVox
+  </a>
+  <div class="bx bx-menu" id="menu-icon"></div>
+
+  <ul class="navbar">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#movies">Movies</a></li>
+    <li><a href="index.html#coming">Coming</a></li>
+    <li><a href="index.html#newsletter">Newsletter</a></li>
+    <li><a href="search.html">Search</a></li>
+  </ul>
+  <a href="log-in.html" class="btn">Register</a>
+</header>
+
+<main class="watch-container">
+  <section class="video-area">
+    <video id="local-player" width="100%" height="560" controls style="background:#000">
+      <source id="local-source" src="" type="video/mp4" />
+    </video>
+
+    <div id="no-video" style="display:none; padding:1rem; text-align:center; color:#fff;">
+    </div>
+  </section>
+
+  <aside class="meta">
+    <h1 id="watch-title">Film</h1>
+    <img id="watch-image" src="m1.jpg" alt="Film" style="max-width:100%; display:block; margin:0.5rem 0;" />
+    
+    <p id="watch-description" style="margin:1rem 0; line-height:1.6;"></p>
+    <a id="back-to-about" href="#" class="btn">Back to About Page</a>
+  </aside>
+</main>
+
+    </div>
+  </section>
+<script src="data.js"></script>
+<script>
+  function loadFilm() {
+    const params = new URLSearchParams(window.location.search);
+    const filmId = parseInt(params.get('id'));
+
+    console.log('Film ID:', filmId);
+    console.log('Films disponibles:', films);
+
+    if (!filmId || !films || !films[filmId]) {
+      document.getElementById('no-video').style.display = 'block';
+      document.getElementById('local-player').style.display = 'none';
+      console.error('Film non trouvé:', filmId);
+      return;
+    }
+
+    const film = films[filmId];
+    console.log('Film chargé:', film);
+
+    document.getElementById('watch-title').textContent = film.title || 'Film';
+    document.getElementById('watch-image').src = film.image || 'm1.jpg';
+    document.getElementById('watch-image').alt = film.title || 'Film';
+    
+
+    if (film.vid) {
+      const videoPlayer = document.getElementById('local-player');
+      const videoSource = document.getElementById('local-source');
+      
+
+      videoSource.src = film.vid;
+      
+      videoPlayer.load();
+      
+      videoPlayer.style.display = 'block';
+      document.getElementById('no-video').style.display = 'none';
+      
+      console.log('Vidéo chargée:', film.vid);
+      
+      videoPlayer.onerror = function() {
+        console.error('Erreur de chargement de la vidéo:', film.vid);
+        alert('Erreur: Impossible de charger la vidéo. Vérifiez que le fichier existe dans le dossier vid/');
+      };
+      
+      videoPlayer.onloadedmetadata = function() {
+        console.log('Vidéo prête à être lue');
+      };
+    } else {
+      document.getElementById('no-video').style.display = 'block';
+      document.getElementById('local-player').style.display = 'none';
+      console.warn('Aucune vidéo pour ce film');
+    }
+
+    document.getElementById('back-to-about').href = `about_film.html?id=${filmId}`;
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadFilm);
+  } else {
+    loadFilm();
+  }
+</script>
+
+</body>
+</html>

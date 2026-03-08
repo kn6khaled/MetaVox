@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaVox - Film Description</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="about_film.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+<body>  
+<header>
+    <a href="index.html" class="logo">
+        <i class='bx  bxs-movie bx-rotate-90 bx-flip-horizontal'></i> MetaVox
+    </a>
+    <div class="bx bx-menu" id="menu-icon"></div>
+
+    <ul class="navbar">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#movies">Movies</a></li>
+    <li><a href="index.html#coming">Coming</a></li>
+    <li><a href="index.html#newsletter">Newsletter</a></li>
+    <li><a href="search.html">Search</a></li>
+    </ul>
+    <a href="log-in.html" class="btn">Register</a>
+</header> 
+
+<section class="about-film">
+    <div class="container">
+        <h1 id="title">Film Title</h1>
+        <img id="image" src="m1.jpg" alt="Film Image" />
+        <div class="content-right">
+        <p id="description">Film Description</p>
+        <ul class="film-details">
+            <li><strong>Director:</strong> <span id="director"></span></li>
+            <li><strong>Release Year:</strong> <span id="release_year"></span></li>
+            <li><strong>Genre:</strong> <span id="genre"></span></li>
+            <li><strong>Rating:</strong> <span id="rating"></span></li>
+            <li><strong>Duration:</strong> <span id="duration"></span></li>
+        </ul>
+        <div class="actions-container">
+            <a id="back-link" class="back-btn" href="#"><i class='bx bx-arrow-back'></i> Return</a>
+                        <a id="watch-link" class="watch-btn" href="#"><i class='bx bx-play'></i> Watch</a>
+
+        </div>
+        </div>
+    </div>
+</section>
+<section class="footer">
+ <a href="#" class="logo">
+    <i class="bx bxs-movie"></i> MetaVox
+ </a>
+<div class="social">
+    <a href="https://www.facebook.com/metaVox.it"><i class="bx bxl-facebook"></i></a>
+    <a href="https://www.youtube.com/@Meta-Vox-ITproject"><i class="bx bxl-youtube"></i></a>
+    <a href="https://www.instagram.com/metavox_/"><i class="bx bxl-instagram"></i></a>
+</div>
+</section>
+
+<div class="copyright">
+    <p>&#169; KN6 All Rights Reserved.</p>
+</div>
+
+<script src="data.js"></script>
+
+<script>
+    // corrected: use 'films' and include image paths; fallback to first film if id absent
+    
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const film = films[id] || films[1]; 
+
+    if (!film) {
+        document.body.innerHTML = "<h2>Film isn't available</h2>";
+    } else {
+        document.getElementById("title").textContent = film.title;
+        document.getElementById("image").src = film.image;
+        document.getElementById("image").alt = film.title;
+        document.getElementById("description").textContent = film.description;
+        document.getElementById("director").textContent = film.director;
+        document.getElementById("release_year").textContent = film.release_year;
+        document.getElementById("genre").textContent = film.genre;
+        document.getElementById("rating").textContent = film.rating;
+        document.getElementById("duration").textContent = film.duration;
+        // Set up action buttons
+        const filmId = id || 1;
+        const watchLink = document.getElementById('watch-link');
+        if (watchLink) {
+            const ytParam = film.youtube ? `&youtube=${encodeURIComponent(film.youtube)}` : '';
+            watchLink.href = `watch.html?id=${filmId}${ytParam}`;
+        }
+        const backLink = document.getElementById('back-link');
+        if (backLink) backLink.addEventListener('click', function(e){ e.preventDefault(); history.back(); });
+    }
+</script>
+</body>
+</html>

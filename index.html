@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaVox</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "oyfebqNaCAYELg12h",
+      });
+   })();
+</script>
+</head>
+<body>  
+<header>
+    <a href="index.html" class="logo">
+    <i class='bx  bxs-movie bx-rotate-90 bx-flip-horizontal'></i> MetaVox
+</a>
+<div class="bx bx-menu" id="menu-icon"></div>
+
+<ul class="navbar">
+    <li><a href="#home" class="home-active">Home</a></li>
+    <li><a href="#movies">Movies</a></li>
+    <li><a href="#coming">Coming</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+    <li><a href="search.html">Search</a></li>
+</ul>
+<a href="log-in.html" class="btn">Register</a>
+</header>  
+
+<section class="home swiper" id="home">
+<div class="swiper-wrapper">
+      <div class="swiper-slide container">
+        <img src="home1.jpg" alt="HOME 1">
+        <div class="home-text">
+            <span>Marvel Universe</span>
+            <h1>Venom: Let There <br> Be Carnage</h1>
+            <a href="about_film.html?id=f1" class="play">
+                <i class='bx bx-play'></i>
+            </a>
+        </div>
+      </div>
+
+      <div class="swiper-slide container">
+        <img src="home2.jpg" alt="HOME 2">
+        <div class="home-text">
+            <span>Marvel Universe</span>
+            <h1>Avengers <br> Infinity War</h1>
+            <a href="about_film.html?id=f2" class="play">
+                <i class='bx bx-play'></i>
+            </a>
+        </div>
+      </div>
+
+      <div class="swiper-slide container">
+        <img src="home3.jpg" alt="HOME 3">
+        <div class="home-text">
+            <span>Marvel Universe</span>
+            <h1>Spider-Man: <br> Far From Home</h1>
+            <a href="about_film.html?id=f3" class="play">
+                <i class='bx bx-play'></i>
+            </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="swiper-pagination"></div>
+</section>
+
+<section class="movies" id="movies">
+    <h2 class="heading">Opening This Week</h2>
+    <div class="coming-container swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide box">
+                <div class="box-img">
+                    <a href="about_film.html?id=1" style="color:white;"><img src="m1.jpg" alt="Venom">
+                </div>
+                <h3>Venom</h3>
+                <span>120 mins | Action</span></a>
+            </div>
+
+            <div class="swiper-slide box">
+                <div class="box-img">
+                    <a href="about_film.html?id=2" style="color:white;"><img src="m2.jpg" alt="Dunkerk">
+                </div>
+                <h3>Dunkerk</h3>
+                <span>106 mins | Action</span></a>
+            </div>
+
+            <div class="swiper-slide box">
+                <div class="box-img">
+                    <a href="about_film.html?id=3" style="color:white;"><img src="m3.jpg" alt="Batman Vs Superman">
+                </div>
+                <h3>Batman Vs Superman</h3>
+                <span>151 mins | Sci-Fi</span></a>
+            </div>
+
+            <div class="swiper-slide box">
+                <div class="box-img">
+                    <a href="about_film.html?id=4" style="color:white;"><img src="m4.jpg" alt="John Wick 2">
+                </div>
+                <h3>John Wick 2</h3>
+                <span>122 mins | Adventure</span></a>
+            </div>
+
+            <div class="swiper-slide box">
+                <div class="box-img">
+                    <a href="about_film.html?id=5" style="color:white;"><img src="m5.jpg" alt="Aquaman">
+                </div>
+                <h3>Aquaman</h3>
+                <span>143 mins | Action</span></a>
+            </div>
+
+            <div class="swiper-slide box">
+                <div class="box-img">
+                    <a href="about_film.html?id=6" style="color:white;"><img src="m6.jpg" alt="Black Panther">
+                </div>
+                <h3>Black Panther</h3>
+                <span>135 mins | Adventure</span></a>
+            </div>
+
+            <div class="swiper-slide box">
+                <div class="box-img">
+                    <a href="about_film.html?id=7" style="color:white;"><img src="m7.jpg" alt="Thor">
+                </div>
+                <h3>Thor</h3>
+                <span>130 mins | Adventure</span></a>
+            </div>
+
+            <div class="swiper-slide box">
+                <div class="box-img">
+                    <a href="about_film.html?id=8" style="color:white;"><img src="m8.png" alt="Bumblebee">
+                </div>
+                <h3>Bumblebee</h3>
+                <span>116 mins | Action</span></a>
+            </div>
+
+            <div class="swiper-slide box">
+                <div class="box-img">
+                    <a href="about_film.html?id=9" style="color:white;"><img src="m9.jpg" alt="Mortal Engines">
+                </div>
+                <h3>Mortal Engines</h3>
+                <span>128 mins | Action</span></a>
+            </div>
+
+            <div class="swiper-slide box">
+                <div class="box-img">
+                    <a href="about_film.html?id=10" style="color:white;"><img src="m10.jpg" alt="UnderWorld Blood Wars">
+                </div>
+                <h3>UnderWorld Blood Wars</h3>
+                <span>92 mins | Action</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="coming" id="coming">
+    <h2 class="heading">Coming Soon</h2>
+    <div class="coming-container swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide box">
+     <div class="box-img">
+        <a href="about_film.html?id=11" style="color:white;"><img src="coming1.jpg" alt="">
+    </div>
+    <h3>Johnny English</h3>
+    <span>98 mins | Action</span></a>
+    </div>
+
+<div class="swiper-slide box">
+     <div class="box-img">
+        <a href="about_film.html?id=12" style="color:white;"><img src="coming2.jpg" alt="">
+    </div>
+    <h3>Warcraft</h3>
+    <span>123 mins | Adventure</span></a>
+    </div>
+
+<div class="swiper-slide box">
+     <div class="box-img">
+        <a href="about_film.html?id=13" style="color:white;"><img src="coming3.jpg" alt="">
+    </div>
+    <h3>Rampage</h3>
+    <span>107 mins | Action</span></a>
+    </div>
+
+<div class="swiper-slide box">
+     <div class="box-img">
+        <a href="about_film.html?id=14" style="color:white;"><img src="coming4.jpg" alt="">
+    </div>
+    <h3>Iron Lady</h3>
+    <span>105 mins | Adventure</span></a>
+    </div>
+
+<div class="swiper-slide box">
+     <div class="box-img">
+        <a href="about_film.html?id=15" style="color:white;"><img src="coming5.jpg" alt="">
+    </div>
+    <h3>Justice League</h3>
+    <span>121 mins | Action</span></a>
+    </div>
+
+<div class="swiper-slide box">
+     <div class="box-img">
+        <a href="about_film.html?id=16" style="color:white;"><img src="coming6.jpeg" alt="">
+    </div>
+    <h3>Doctor Strange</h3>
+    <span>115 mins | Thriller</span></a>
+    </div>
+
+<div class="swiper-slide box">
+     <div class="box-img">
+        <a href="about_film.html?id=17" style="color:white;"><img src="coming7.jpg" alt="">
+    </div>
+    <h3>Captain Marvel</h3>
+    <span>124 mins | Adventure</span></a>
+    </div>
+
+<div class="swiper-slide box">
+     <div class="box-img">
+        <a href="about_film.html?id=18" style="color:white;"><img src="coming8.jpg" alt="">
+    </div>
+    <h3>Black Widow</h3>
+    <span>134 mins | Thriller</span></a>
+    </div>
+
+<div class="swiper-slide box">
+     <div class="box-img">
+        <a href="about_film.html?id=19" style="color:white;"><img src="coming9.jpg" alt="">
+    </div>
+    <h3>Ant-Man</h3>
+    <span>121 mins | Action</span></a>
+    </div>
+
+<div class="swiper-slide box">
+     <div class="box-img">
+        <a href="about_film.html?id=20" style="color:white;"><img src="coming10.jpg" alt="">
+    </div>
+    <h3>Guardians of the Galaxy</h3>
+    <span>117 mins | Thriller</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+    <h2>Subscribe To Get <br>Newsletter</h2>
+    <form action="">
+        <input type="email" class="email" id="email" placeholder="Enter Email..."required>
+        <input type="submit" value="Subscribe" class="btn" onclick="sendMail()">
+    </form>
+</section>
+
+<section class="footer">
+ <a href="#" class="logo">
+    <i class='bx  bxs-movie bx-rotate-90 bx-flip-horizontal'></i> MetaVox
+ </a>
+<div class="social">
+    <a href="https://www.facebook.com/metaVox.it"><i class="bx bxl-facebook"></i></a>
+    <a href="https://www.youtube.com/@Meta-Vox-ITproject"><i class="bx bxl-youtube"></i></a>
+    <a href="https://www.instagram.com/metavox_/"><i class="bx bxl-instagram"></i></a>
+</div>
+</section>
+
+<div class="copyright">
+    <p>&#169; KN6 All Rights Reserved.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script src="script.js"></script>
+
+</body> 
+</html>
